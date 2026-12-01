@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     section {
-      scroll-margin-top: 90px;
+      scroll-margin-top: 126px;
     }
     /* ══════════════════════════════════════════
        TOKENS & RESET
@@ -89,11 +89,57 @@
     }
 
     /* ══════════════════════════════════════════
+       CINTA FIJA DE OFERTAS (MARQUEE)
+    ══════════════════════════════════════════ */
+    .promo-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      z-index: 150;
+      background: var(--amber);
+      color: #0e0c0a;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .promo-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: marqueeLeft 28s linear infinite;
+    }
+    .promo-bar:hover .promo-track {
+      animation-play-state: paused;
+    }
+    .promo-group {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-right: 28px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .promo-group span {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    @keyframes marqueeLeft {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ══════════════════════════════════════════
        NAVBAR
     ══════════════════════════════════════════ */
     #navbar {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 36px; left: 0; right: 0;
       z-index: 100;
       padding: 20px 0;
       transition: background .4s, padding .4s, backdrop-filter .4s;
@@ -118,11 +164,11 @@
       text-decoration: none !important;
     }
     .nav-logo .logo-img {
-      width: 42px; 
+      width: 42px;
       height: 42px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--green); 
+      border: 2px solid var(--green);
     }
     .nav-logo span {
       font-family: var(--serif);
@@ -207,6 +253,7 @@
     #hero {
       position: relative;
       min-height: 100vh;
+      padding-top: 36px;
       display: flex;
       align-items: center;
       overflow: hidden;
@@ -260,7 +307,7 @@
       z-index: 3; /* Para que quede por encima de las fotos */
       max-width: 680px;
     }
-    
+
     .hero-eyebrow {
       display: flex;
       align-items: center;
@@ -485,7 +532,7 @@
       flex-wrap: wrap;
       gap: 20px;
     }
-    
+
     /* Category Tabs */
     .category-tabs {
       display: flex;
@@ -514,6 +561,20 @@
       background: var(--green);
       border-color: var(--green);
       color: #fff;
+    }
+    .cat-tab-ofertas {
+      border-color: rgba(201, 146, 42, 0.55);
+      color: var(--amber);
+    }
+    .cat-tab-ofertas:hover {
+      border-color: var(--amber);
+      color: #fff;
+    }
+    .cat-tab-ofertas.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0e0c0a;
+      font-weight: 500;
     }
 
     .products-grid {
@@ -553,7 +614,7 @@
       transform: scale(1.06);
       filter: brightness(.95) saturate(1);
     }
-    
+
     /* Lupa Overlay */
     .zoom-overlay {
       position: absolute;
@@ -690,7 +751,7 @@
       transition: opacity 0.3s ease;
     }
     .gallery-modal.active { display: flex; opacity: 1; }
-    
+
     .modal-close {
       position: absolute;
       top: 25px;
@@ -713,7 +774,7 @@
       position: relative;
       padding: 0 20px;
     }
-    
+
     .modal-img-container {
       height: 60vh;
       max-height: 600px;
@@ -1007,25 +1068,6 @@
     #wa-float svg { width: 28px; height: 28px; fill: #fff; }
 
     /* ══════════════════════════════════════════
-       KEYFRAMES
-    ══════════════════════════════════════════ */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(28px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-    @keyframes scrollPulse {
-      0%, 100% { opacity: .3; }
-      50%       { opacity: 1; }
-    }
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 8px 28px rgba(37,211,102,.4); }
-      50%       { box-shadow: 0 8px 40px rgba(37,211,102,.7); }
-    }
-    /* ══════════════════════════════════════════
        MODAL PROMO NAVIDAD
     ══════════════════════════════════════════ */
     .promo-modal {
@@ -1149,6 +1191,27 @@
     .promo-dismiss:hover {
       color: var(--cream-dim);
     }
+
+    /* ══════════════════════════════════════════
+       KEYFRAMES
+    ══════════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: .3; }
+      50%       { opacity: 1; }
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 8px 28px rgba(37,211,102,.4); }
+      50%       { box-shadow: 0 8px 40px rgba(37,211,102,.7); }
+    }
+
     /* ══════════════════════════════════════════
        RESPONSIVE
     ══════════════════════════════════════════ */
@@ -1170,6 +1233,28 @@
   </style>
 </head>
 <body>
+
+  <div class="promo-bar">
+    <div class="promo-track">
+      <div class="promo-group">
+        <span>🎄 Ofertas Navideñas · Hasta 30% OFF todo diciembre</span>
+        <span>✦</span>
+        <span>🧉 El regalo ideal para estas fiestas</span>
+        <span>✦</span>
+        <span>🎁 Envíos a todo el país · Consultá por WhatsApp</span>
+        <span>✦</span>
+      </div>
+      <!-- Duplicado exacto para que el loop sea continuo y sin saltos -->
+      <div class="promo-group" aria-hidden="true">
+        <span>🎄 Ofertas Navideñas · Hasta 30% OFF todo diciembre</span>
+        <span>✦</span>
+        <span>🧉 El regalo ideal para estas fiestas</span>
+        <span>✦</span>
+        <span>🎁 Envíos a todo el país · Consultá por WhatsApp</span>
+        <span>✦</span>
+      </div>
+    </div>
+  </div>
 
   <nav id="navbar">
     <div class="container nav-inner">
@@ -1198,12 +1283,12 @@
 
   <section id="inicio">
     <div id="hero">
-      
+
       <div class="hero-slider">
         <div class="hero-slide active" style="background-image: url('img/portadas/portada.jpg');"></div>
         <div class="hero-slide" style="background-image: url('img/portadas/portada1.jpg');"></div>
         <div class="hero-slide" style="background-image: url('img/portadas/portada2.avif');"></div>
-        
+
         <div class="hero-overlay"></div>
       </div>
       <div class="container hero-content">
@@ -1216,7 +1301,7 @@
         </h1>
 
         <p class="hero-sub">
-          Mates artesanales elaborados con amor y tradición. 
+          Mates artesanales elaborados con amor y tradición.
           Encontrá el mate que te representa y hacé tuyo el momento.
         </p>
 
@@ -1242,13 +1327,13 @@
           <span class="tag">Nuestra historia</span>
           <h2 class="section-title">Tradición hecha <em>arte</em></h2>
           <p>
-            En El Ritual Mates creemos que cada mate cuenta una historia. 
-            Trabajamos con materiales naturales seleccionados a mano, combinando 
-            técnicas artesanales con un diseño contemporáneo que refleja la esencia 
+            En El Ritual Mates creemos que cada mate cuenta una historia.
+            Trabajamos con materiales naturales seleccionados a mano, combinando
+            técnicas artesanales con un diseño contemporáneo que refleja la esencia
             del compartir argentino.
           </p>
           <p>
-            Cada pieza es única, trabajada con dedicación para que tu experiencia 
+            Cada pieza es única, trabajada con dedicación para que tu experiencia
             del mate sea tan especial como el momento que querés vivir.
           </p>
         </div>
@@ -1315,7 +1400,7 @@
           <span class="tag">Contacto</span>
           <h2 class="section-title">Hablemos del <em>mate</em> ideal</h2>
           <p>
-            Estamos disponibles para responder tus preguntas, asesorarte en tu compra 
+            Estamos disponibles para responder tus preguntas, asesorarte en tu compra
             o coordinar un pedido personalizado. ¡No dudes en escribirnos!
           </p>
           <div class="contact-items">
@@ -1417,19 +1502,20 @@
   <div class="gallery-modal" id="galleryModal">
     <span class="modal-close" onclick="closeModal()">&times;</span>
     <h3 class="modal-product-title" id="modalTitle">Nombre del Producto</h3>
-    
+
     <div class="modal-content-wrapper">
       <button class="nav-arrow prev" id="btnPrev" onclick="changeImage(-1)">&#10094;</button>
-      
+
       <div class="modal-img-container">
         <img id="modalMainImg" src="" alt="Vista previa de producto">
       </div>
-      
+
       <button class="nav-arrow next" id="btnNext" onclick="changeImage(1)">&#10095;</button>
     </div>
 
     <div class="modal-thumbnails" id="modalThumbnails"></div>
   </div>
+
   <div class="promo-modal" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
     <div class="promo-card">
       <button class="promo-close" id="promoClose" aria-label="Cerrar oferta">&times;</button>
@@ -1439,17 +1525,18 @@
       <p class="promo-desc">
         Aprovechá el descuento navideño en nuestra colección artesanal. El regalo ideal para compartir un buen ritual.
       </p>
-      <button class="btn-primary promo-cta" id="promoCta">Ver productos</button>
+      <button class="btn-primary promo-cta" id="promoCta">Ver ofertas</button>
       <button class="promo-dismiss" id="promoDismiss">Seguir navegando</button>
     </div>
   </div>
+
   <script>
     const WA_NUMBER = '5493512569045';
 
     /* ──────────────────────────────────────────
        CATEGORÍAS Y ESTADO
     ────────────────────────────────────────── */
-    const categories = ['Todos', 'Mates', 'Bombillas', 'Canastas', 'Termos', 'Yerbas', 'Combos', 'Accesorios'];
+    const categories = ['Todos', 'Ofertas', 'Mates', 'Bombillas', 'Canastas', 'Termos', 'Yerbas', 'Combos', 'Accesorios'];
     let activeCategory = 'Todos';
 
     /* ──────────────────────────────────────────
@@ -1464,10 +1551,10 @@
         desc: `• 1 Litro.<br>
                • Acero inoxidable.<br>
                • Mantiene bebidas calientes o frías por 24 horas.<br>`,
-        oldPrice: '$25.000',
-        price: '$21.900',
+        oldPrice: '$21.900',
+        price: '$19.900',
         badge: 'Top Ventas',
-        images: ['img/termos/termo1_foto1.jpeg', 'img/termos/termo1_foto2.jpeg', 'img/termos/termo1_foto3.jpeg'], 
+        images: ['img/termos/termo1_foto1.jpeg', 'img/termos/termo1_foto2.jpeg', 'img/termos/termo1_foto3.jpeg'],
       },
       {
         id: 2,
@@ -1477,10 +1564,10 @@
         desc: `• 1 Litro.<br>
                • Acero inoxidable.<br>
                • Mantiene bebidas calientes o frías por 24 horas.<br>`,
-        oldPrice: '$28.000',
-        price: '$24.900',
-        badge: null,
-        images: ['img/termos/termo2_foto1.jpeg', 'img/termos/termo2_foto2.jpeg', 'img/termos/termo2_foto3.jpeg', ],
+        oldPrice: '$24.900',
+        price: '$21.000',
+        badge: 'Oferta',
+        images: ['img/termos/termo2_foto1.jpeg', 'img/termos/termo2_foto2.jpeg', 'img/termos/termo2_foto3.jpeg'],
       },
       {
         id: 3,
@@ -1501,10 +1588,22 @@
         category: 'Cuero Sintético',
         desc: `• Matera económica con divisor <br>
                • Disponible en negro y marrón`,
-        oldPrice: '$21.000',
-        price: '$18.900',
-        badge: null,
+        oldPrice: '$18.900',
+        price: '$16.000',
+        badge: 'Oferta',
         images: ['img/canastas/canasta1.jpeg', 'img/canastas/canasta2.jpeg'],
+      },
+      {
+        id: 29,
+        name: 'Canasta Charrúa',
+        mainCategory: 'Canastas',
+        category: 'Cuerina',
+        desc: `• Cuerina.<br>
+               • Doble espacio con separación.<br>`,
+        // oldPrice: '$24.000', // Descomentá y poné el precio anterior si querés mostrarlo tachado
+        price: '$19.000',
+        badge: 'Nuevo',
+        images: ['img/canastas/canasta3.jpeg', 'img/canastas/canasta3(1).jpeg', 'img/canastas/canasta3(2).jpeg'],
       },
       {
         id: 7,
@@ -1538,8 +1637,9 @@
         desc: `• Diseño único que combina calidad con tradición.<br>
                • Fabricado de manera artesanal con madera de algarrobo.<br>
                • Consulta por stock y su precio!<br>`,
-        price: '$30.000',
-        badge: null,
+        oldPrice: '$30.000',
+        price: '$25.000',
+        badge: 'Oferta',
         images: ['img/mates/mate2.jpeg'],
       },
       {
@@ -1565,7 +1665,7 @@
         badge: null,
         images: ['img/yerbas/yerba1.jpeg'],
       },
-     {
+      {
         id: 13,
         name: 'Rei verde tradicional',
         mainCategory: 'Yerbas',
@@ -1598,7 +1698,7 @@
                • Cincelado. <br>`,
         price: '$15.000',
         badge: 'Sin Stock',
-        images: ['img/bombillas/bombilla3.jpeg','img/bombillas/bombilla4.jpeg'],
+        images: ['img/bombillas/bombilla3.jpeg', 'img/bombillas/bombilla4.jpeg'],
       },
       {
         id: 16,
@@ -1611,7 +1711,7 @@
         badge: null,
         images: ['img/bombillas/bombilla6.jpeg'],
       },
-     {
+      {
         id: 17,
         name: 'Bombilla Cincelada',
         mainCategory: 'Bombillas',
@@ -1622,7 +1722,7 @@
         badge: 'Sin Stock',
         images: ['img/bombillas/bombilla5.jpeg'],
       },
-     {
+      {
         id: 18,
         name: 'Mate Imperial',
         mainCategory: 'Mates',
@@ -1630,22 +1730,24 @@
         desc: `• Virola de alpaca cincelada. <br>
                • Interior de calabaza. <br>
                • Cuero reforzado. <br>`,
-        price: '$35.000',
-        badge: null,
+        oldPrice: '$35.000',
+        price: '$27.000',
+        badge: 'Oferta',
         images: ['img/mates/mate4.jpeg'],
       },
-     {
+      {
         id: 19,
         name: 'Mate Torpedo Lacre',
         mainCategory: 'Mates',
         category: 'Cuero',
         desc: `• 100% calabaza forrado con cuero. <br>
                • Virola cincelada en lacre. <br>`,
-        price: '$30.000',
-        badge: null,
+        oldPrice: '$30.000',
+        price: '$25.000',
+        badge: 'Oferta',
         images: ['img/mates/mate5.jpeg'],
       },
-     {
+      {
         id: 21,
         name: 'Mate Imperial Cuero Repujado',
         mainCategory: 'Mates',
@@ -1654,12 +1756,12 @@
                • Forrado con cuero y base. <br>
                • Cuero repujado a mano. <br>
                • Virola de alpaca. <br>`,
-        oldPrice: '$42.000',
-        price: '$39.900',
+        oldPrice: '$39.900',
+        price: '$35.000',
         badge: 'Oferta',
         images: ['img/mates/mate6.jpeg'],
       },
-     {
+      {
         id: 22,
         name: 'Centenaria Serena',
         mainCategory: 'Yerbas',
@@ -1670,8 +1772,8 @@
         price: '$8.500',
         badge: null,
         images: ['img/yerbas/yerba4.jpeg'],
-     },
-     {
+      },
+      {
         id: 23,
         name: 'Mate Galleta',
         mainCategory: 'Mates',
@@ -1682,7 +1784,7 @@
         badge: null,
         images: ['img/mates/mate7.jpeg'],
       },
-     {
+      {
         id: 24,
         name: 'Bombilla Semi Curva Pico Dorado',
         mainCategory: 'Bombillas',
@@ -1712,8 +1814,9 @@
         desc: `• Costuras reforzadas.<br>
                • Calabaza.<br>
                • Virola de alpaca.<br>`,
-        price: '$42.500',
-        badge: null,
+        oldPrice: '$42.500',
+        price: '$36.500',
+        badge: 'Oferta',
         images: ['img/mates/mate8.jpeg', 'img/mates/mate8(1).jpeg', 'img/mates/mate8(2).jpeg', 'img/mates/mate8(3).jpeg'],
       },
       {
@@ -1757,7 +1860,7 @@
 
       document.getElementById('modalTitle').innerText = product.name;
       document.getElementById('galleryModal').classList.add('active');
-      
+
       const showArrows = currentGallery.length > 1 ? 'flex' : 'none';
       document.getElementById('btnPrev').style.display = showArrows;
       document.getElementById('btnNext').style.display = showArrows;
@@ -1783,21 +1886,21 @@
 
     function updateGalleryView() {
       const mainImg = document.getElementById('modalMainImg');
-      
+
       // Truco de Dev: Le sacamos la clase, forzamos un "reflow", y se la volvemos a poner
       // Esto hace que la animación se reinicie desde cero cada vez que pasas la foto
       mainImg.classList.remove('img-animating');
-      void mainImg.offsetWidth; 
+      void mainImg.offsetWidth;
       mainImg.classList.add('img-animating');
-      
+
       // Cambiamos la foto
       mainImg.src = currentGallery[currentIndex];
-      
+
       if (currentGallery.length > 1) {
         const thumbsHtml = currentGallery.map((img, idx) => `
-          <img 
-            src="${img}" 
-            class="thumb-img ${idx === currentIndex ? 'active' : ''}" 
+          <img
+            src="${img}"
+            class="thumb-img ${idx === currentIndex ? 'active' : ''}"
             onclick="setSpecificImage(${idx})"
           >
         `).join('');
@@ -1813,8 +1916,8 @@
     function renderCategories() {
       const tabsContainer = document.getElementById('categoryTabs');
       tabsContainer.innerHTML = categories.map(cat => `
-        <button class="cat-tab ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">
-          ${cat}
+        <button class="cat-tab ${cat === 'Ofertas' ? 'cat-tab-ofertas' : ''} ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">
+          ${cat === 'Ofertas' ? '🎄 Ofertas' : cat}
         </button>
       `).join('');
     }
@@ -1839,10 +1942,12 @@
 
     function renderProducts() {
       const grid = document.getElementById('productsGrid');
-      
-      const filteredProducts = activeCategory === 'Todos' 
-        ? products 
-        : products.filter(p => p.mainCategory === activeCategory);
+
+      const filteredProducts = activeCategory === 'Todos'
+        ? products
+        : activeCategory === 'Ofertas'
+          ? products.filter(p => p.oldPrice || p.badge === 'Oferta')
+          : products.filter(p => p.mainCategory === activeCategory);
 
       if (filteredProducts.length === 0) {
         grid.innerHTML = `<p style="color:var(--cream-dim); grid-column: 1/-1; text-align:center;">Próximamente más productos en esta categoría.</p>`;
@@ -1873,7 +1978,7 @@
                 ${p.price}
                 <span>ARS</span>
               </div>
-              ${p.badge === 'Sin Stock' ? 
+              ${p.badge === 'Sin Stock' ?
                 `<button class="btn-wa" style="background: var(--muted); color: #ccc; cursor: not-allowed; box-shadow: none; transform: none;" disabled>Sin Stock</button>` :
                 `<a
                   href="${buildWaLink(p.name)}"
@@ -1982,7 +2087,7 @@
       link.addEventListener('click', function(e) {
         e.preventDefault();
 
-        const targetId = this.getAttribute('href'); 
+        const targetId = this.getAttribute('href');
         const targetSection = document.getElementById(targetId);
 
         if (targetSection) {
@@ -1993,7 +2098,7 @@
         closeMobile();
       });
     });
-    
+
     window.addEventListener('DOMContentLoaded', () => {
       const path = window.location.pathname.replace(/^\/|\/$/g, '');
       if (path) {
@@ -2013,7 +2118,8 @@
         targetSection.scrollIntoView({ behavior: 'smooth' });
       }
     });
-  /* ──────────────────────────────────────────
+
+    /* ──────────────────────────────────────────
        MODAL PROMO NAVIDAD
     ────────────────────────────────────────── */
     const promoModal = document.getElementById('promoModal');
@@ -2030,10 +2136,10 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       // Si querés que aparezca 1 sola vez por sesión (y no en cada recarga), descomentá las 2 líneas de sessionStorage:
-      // if (sessionStorage.getItem('promoNavidadVista')) return;
+      if (sessionStorage.getItem('promoNavidadVista')) return;
       setTimeout(() => {
         openPromoModal();
-        // sessionStorage.setItem('promoNavidadVista', 'true');
+        sessionStorage.setItem('promoNavidadVista', 'true');
       }, 500);
     });
 
@@ -2042,6 +2148,7 @@
 
     document.getElementById('promoCta').addEventListener('click', () => {
       closePromoModal();
+      setCategory('Ofertas');
       document.getElementById('productos').scrollIntoView({ behavior: 'smooth' });
     });
 
