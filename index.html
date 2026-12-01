@@ -1602,7 +1602,7 @@
                • Doble espacio con separación.<br>`,
         // oldPrice: '$24.000', // Descomentá y poné el precio anterior si querés mostrarlo tachado
         price: '$19.000',
-        badge: 'Nuevo',
+        badge: 'Oferta',
         images: ['img/canastas/canasta3.jpeg', 'img/canastas/canasta3(1).jpeg', 'img/canastas/canasta3(2).jpeg'],
       },
       {
@@ -2136,10 +2136,10 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       // Si querés que aparezca 1 sola vez por sesión (y no en cada recarga), descomentá las 2 líneas de sessionStorage:
-      if (sessionStorage.getItem('promoNavidadVista')) return;
+      // if (sessionStorage.getItem('promoNavidadVista')) return;
       setTimeout(() => {
         openPromoModal();
-        sessionStorage.setItem('promoNavidadVista', 'true');
+        // sessionStorage.setItem('promoNavidadVista', 'true');
       }, 500);
     });
 
