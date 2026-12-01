@@ -1025,7 +1025,130 @@
       0%, 100% { box-shadow: 0 8px 28px rgba(37,211,102,.4); }
       50%       { box-shadow: 0 8px 40px rgba(37,211,102,.7); }
     }
-
+    /* ══════════════════════════════════════════
+       MODAL PROMO NAVIDAD
+    ══════════════════════════════════════════ */
+    .promo-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(10, 8, 6, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .promo-modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .promo-card {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(201, 146, 42, 0.18), transparent 65%),
+        var(--surface);
+      border: 1px solid rgba(201, 146, 42, 0.45);
+      border-radius: 22px;
+      padding: 44px 32px 36px;
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+      transform: translateY(24px) scale(0.96);
+      transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .promo-modal.active .promo-card {
+      transform: translateY(0) scale(1);
+    }
+    .promo-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: var(--cream-dim);
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.3s, transform 0.2s;
+    }
+    .promo-close:hover {
+      color: var(--amber);
+      transform: scale(1.1);
+    }
+    .promo-eyebrow {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      border: 1px solid rgba(201, 146, 42, 0.35);
+      background: rgba(201, 146, 42, 0.08);
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+    }
+    .promo-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 6vw, 2.6rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--cream);
+    }
+    .promo-title em {
+      font-style: italic;
+      color: var(--amber);
+    }
+    .promo-discount {
+      font-family: var(--serif);
+      font-size: clamp(3.4rem, 11vw, 4.6rem);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--cream);
+      margin: 16px 0 12px;
+      letter-spacing: 0.02em;
+      text-shadow: 0 0 30px rgba(201, 146, 42, 0.35);
+    }
+    .promo-discount span {
+      color: var(--amber);
+    }
+    .promo-desc {
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--cream-dim);
+      margin: 0 auto 28px;
+      max-width: 340px;
+      line-height: 1.65;
+    }
+    .promo-cta {
+      width: 100%;
+      justify-content: center;
+      background: var(--amber);
+    }
+    .promo-cta:hover {
+      background: #dba338;
+      box-shadow: 0 12px 32px rgba(201, 146, 42, 0.35);
+    }
+    .promo-dismiss {
+      display: inline-block;
+      margin-top: 16px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .promo-dismiss:hover {
+      color: var(--cream-dim);
+    }
     /* ══════════════════════════════════════════
        RESPONSIVE
     ══════════════════════════════════════════ */
@@ -1307,7 +1430,19 @@
 
     <div class="modal-thumbnails" id="modalThumbnails"></div>
   </div>
-
+  <div class="promo-modal" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+    <div class="promo-card">
+      <button class="promo-close" id="promoClose" aria-label="Cerrar oferta">&times;</button>
+      <span class="promo-eyebrow">🎄 Especial Fiestas · Diciembre</span>
+      <h2 class="promo-title" id="promoTitle">Ofertas por el mes de <em>Navidad</em></h2>
+      <div class="promo-discount">30% <span>OFF</span></div>
+      <p class="promo-desc">
+        Aprovechá el descuento navideño en nuestra colección artesanal. El regalo ideal para compartir un buen ritual.
+      </p>
+      <button class="btn-primary promo-cta" id="promoCta">Ver productos</button>
+      <button class="promo-dismiss" id="promoDismiss">Seguir navegando</button>
+    </div>
+  </div>
   <script>
     const WA_NUMBER = '5493512569045';
 
@@ -1876,6 +2011,47 @@
       const targetSection = document.getElementById(path || 'inicio');
       if (targetSection) {
         targetSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  /* ──────────────────────────────────────────
+       MODAL PROMO NAVIDAD
+    ────────────────────────────────────────── */
+    const promoModal = document.getElementById('promoModal');
+
+    function openPromoModal() {
+      promoModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePromoModal() {
+      promoModal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Si querés que aparezca 1 sola vez por sesión (y no en cada recarga), descomentá las 2 líneas de sessionStorage:
+      // if (sessionStorage.getItem('promoNavidadVista')) return;
+      setTimeout(() => {
+        openPromoModal();
+        // sessionStorage.setItem('promoNavidadVista', 'true');
+      }, 500);
+    });
+
+    document.getElementById('promoClose').addEventListener('click', closePromoModal);
+    document.getElementById('promoDismiss').addEventListener('click', closePromoModal);
+
+    document.getElementById('promoCta').addEventListener('click', () => {
+      closePromoModal();
+      document.getElementById('productos').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    promoModal.addEventListener('click', (e) => {
+      if (e.target === promoModal) closePromoModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && promoModal.classList.contains('active')) {
+        closePromoModal();
       }
     });
   </script>
